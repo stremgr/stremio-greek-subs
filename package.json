@@ -1,0 +1,17 @@
+{
+  "name": "stremio-subtitles-gr",
+  "version": "1.2.0",
+  "description": "Stremio addon for Greek subtitles from Subtitles.gr and its series companion TvSubtitles.gr",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "node-unrar-js": "^2.0.2"
+  },
+  "license": "GPL-3.0-only"
+}
