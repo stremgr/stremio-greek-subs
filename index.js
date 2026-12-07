@@ -45,7 +45,8 @@ code{background:#f2f2f2;padding:.15rem .35rem;border-radius:4px;word-break:break
 
 const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204, '');
-  if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
+  // HEAD is used by uptime monitors (e.g. UptimeRobot); answer it like GET.
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'Method not allowed' });
 
   const url = new URL(req.url, 'http://local');
   const path = url.pathname;
